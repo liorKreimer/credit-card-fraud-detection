@@ -51,6 +51,11 @@ across every model, so results are directly comparable.
 | Random Forest (baseline) | 0.843 | 0.942 | 0.764 | 0.930 | 0.815 |
 | Logistic Regression (tuned threshold) | 0.764 | 0.752 | 0.777 | 0.948 | 0.668 |
 
+<p align="center">
+  <img src="assets/plots/xgboost_score_distribution.png" width="48%" alt="XGBoost predicted score distribution, fraud vs. legitimate">
+  <img src="assets/plots/xgboost_pr_curve.png" width="48%" alt="XGBoost precision-recall curve">
+</p>
+
 ### Unsupervised (best)
 
 | Model | F1 | Precision | Recall | ROC-AUC | PR-AUC |
@@ -58,6 +63,10 @@ across every model, so results are directly comparable.
 | Autoencoder (10-8-6-8-10, bottleneck=6) | 0.541 | 0.415 | 0.777 | 0.925 | 0.624 |
 | Isolation Forest (10-feature, n=200) | 0.551 | 0.568 | 0.534 | 0.956 | 0.494 |
 | Local Outlier Factor (legit-only training) | 0.055 | 0.050 | 0.061 | 0.698 | 0.009 |
+
+<p align="center">
+  <img src="assets/plots/autoencoder_score_distribution.png" width="60%" alt="Autoencoder reconstruction error distribution, fraud vs. legitimate">
+</p>
 
 All 30 runs (11 unsupervised + 19 supervised) with full metrics are in
 [`PROJECT_LOG.md`](PROJECT_LOG.md).
@@ -75,6 +84,7 @@ All 30 runs (11 unsupervised + 19 supervised) with full metrics are in
 ├── supervised_model.py         # Supervised: Logistic Regression, Random Forest, XGBoost
 ├── requirements.txt
 ├── requirements-dev.txt        # Dev-only deps (pytest)
+├── assets/plots/               # Result plots referenced in this README (from MLflow artifacts)
 ├── tests/
 │   └── test_experiment_tracking.py  # Unit tests for the MLflow duplicate-run guard
 ├── .github/workflows/ci.yml    # CI: dependency install, compile check, pytest
@@ -151,7 +161,11 @@ The most reusable takeaways from this project (full detail and reasoning in
 6. **Logistic Regression's real assumption is linearity-in-the-logit**, not
    residual normality (a common mix-up with OLS) — diagnosed via
    component-plus-residual plots, which caught a genuine violation in the
-   engineered `Hour` feature.
+   engineered `Hour` feature:
+
+   <p align="center">
+     <img src="assets/plots/logistic_regression_partial_residuals.png" width="80%" alt="Partial residual plots per feature, showing a non-linear pattern for the Hour feature">
+   </p>
 
 ## Further Reading
 
