@@ -1,0 +1,37 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# IDE
+.idea/
+
+# Claude Code local settings
+.claude/
+
+# MLflow local tracking store
+mlruns/
+mlflow.db
+
+# Packaging / build artifacts
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment / secrets
+.env
+*.pem
+*.key
+
+# OS cruft
+.DS_Store
+Thumbs.db

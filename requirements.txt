@@ -1,0 +1,10 @@
+kagglehub==1.0.2
+numpy==2.5.1
+pandas==2.3.3
+matplotlib==3.11.1
+seaborn==0.13.2
+scikit-learn==1.9.0
+tensorflow==2.21.0
+keras==3.15.0
+xgboost==3.3.0
+mlflow==3.14.0
