@@ -1,5 +1,6 @@
 # Credit Card Fraud Detection
 
+![CI](https://github.com/liorKreimer/credit-card-fraud-detection/actions/workflows/ci.yml/badge.svg)
 ![Python](https://img.shields.io/badge/python-3.12-blue)
 ![scikit--learn](https://img.shields.io/badge/scikit--learn-1.9-orange)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-2.21-orange)
@@ -73,6 +74,10 @@ All 30 runs (11 unsupervised + 19 supervised) with full metrics are in
 ├── linearity_diagnostics.py    # Diagnostics for Logistic Regression's linearity assumption
 ├── supervised_model.py         # Supervised: Logistic Regression, Random Forest, XGBoost
 ├── requirements.txt
+├── requirements-dev.txt        # Dev-only deps (pytest)
+├── tests/
+│   └── test_experiment_tracking.py  # Unit tests for the MLflow duplicate-run guard
+├── .github/workflows/ci.yml    # CI: dependency install, compile check, pytest
 └── PROJECT_LOG.md              # Full experiment log: every run, every lesson learned
 ```
 
@@ -109,6 +114,17 @@ mlflow ui                        # view all runs at http://127.0.0.1:5000
 Each script guards against duplicate MLflow runs via `run_already_logged()`, so
 re-running a script is safe. MLflow's local tracking store (`mlruns/`) is created
 automatically on first run and is gitignored.
+
+### Running Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest -v
+```
+
+Tests exercise `experiment_tracking.py`'s logging/duplicate-guard logic against a
+temporary local MLflow store — no network access or Kaggle credentials required, so
+they also run in CI on every push.
 
 ## Methodology & Key Lessons
 
