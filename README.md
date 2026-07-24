@@ -41,6 +41,16 @@ A shared `experiment_tracking.py` module standardizes evaluation (Precision, Rec
 F1, Accuracy, ROC-AUC, PR-AUC, plus train/test generalization gaps) and MLflow logging
 across every model, so results are directly comparable.
 
+Exploratory analysis (`eda.py`) directly shaped the modeling approach — most notably
+the reduced 10-feature set used throughout (`V17, V14, V12, V10, V16, V3, V7, V11,
+Amount, Hour`) and the engineered `Hour` feature, which shows a clear non-linear fraud-rate
+signal despite near-zero linear correlation:
+
+<p align="center">
+  <img src="assets/plots/eda_correlation_with_class.png" width="48%" alt="Correlation of each feature with Class">
+  <img src="assets/plots/eda_fraud_rate_by_hour.png" width="48%" alt="Fraud rate by hour of day, spiking sharply at hours 2 and 4">
+</p>
+
 ## Results
 
 ### Supervised (best overall)
